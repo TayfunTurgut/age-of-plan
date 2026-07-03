@@ -11,6 +11,7 @@ import {
   emitCivDataTs,
   emitIconsTs,
   imgSrcToPath,
+  isSyncable,
   mapCivCodes,
   normalizeAge,
   slugify,
@@ -98,6 +99,17 @@ describe("civsForExtraResource", () => {
     expect(civsForExtraResource("oliveOil")).toEqual(["ayyubids", "byzantines"]);
     expect(civsForExtraResource("silver")).toEqual(["macedonian"]);
     expect(civsForExtraResource("nope")).toBeUndefined();
+  });
+});
+
+describe("isSyncable", () => {
+  it("excludes upstream deprecated / syncSkip / ignored-id entities, keeps the rest", () => {
+    const ignore = new Set(["capital-town-center"]);
+    expect(isSyncable(entity({ id: "scout-1" }), ignore)).toBe(true);
+    expect(isSyncable(entity({ deprecated: true }), ignore)).toBe(false);
+    expect(isSyncable(entity({ syncSkip: true }), ignore)).toBe(false);
+    expect(isSyncable(entity({ id: "capital-town-center" }), ignore)).toBe(false);
+    expect(isSyncable(entity({}), ignore)).toBe(true);
   });
 });
 

@@ -80,7 +80,8 @@ AOE4GUIDES_REPO=../aoe4-guides bun run sync-data
 
 - `AOE4GUIDES_REPO` points at a local checkout of the aoe4guides repository (defaults to `../aoe4-guides`).
 - The sync regenerates `src/data/generated/*` and copies asset images into `public/aoe4/`.
-- It is idempotent — existing assets are skipped, and the generated TypeScript files are always rewritten.
+- Entities upstream marks as `deprecated`/`syncSkip`, or lists in `syncIgnore.json`, are excluded so the catalog matches what aoe4guides actually ships.
+- It is idempotent — existing assets are skipped and the generated TypeScript files are always rewritten. Images under `public/aoe4/images/` the catalog no longer references (upstream renames/removals) are pruned so stale assets don't accumulate.
 
 ## Deployment
 

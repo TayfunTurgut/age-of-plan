@@ -23,11 +23,13 @@ import {
   copyFileSync,
   existsSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
+  rmSync,
   statSync,
   writeFileSync,
 } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, sep } from "node:path";
 
 import { EXTRA_RESOURCES_BY_CIV } from "../src/data/civExtras";
 
@@ -129,6 +131,11 @@ export type Aoe4GuidesEntity = {
   civ?: string[];
   class?: string;
   type?: "unit" | "building" | "technology";
+  /** Stable upstream slug (e.g. "scout-1"); matched against syncIgnore.json. */
+  id?: string;
+  /** Upstream flags for patch-superseded / manually-excluded entities. */
+  deprecated?: boolean;
+  syncSkip?: boolean;
 };
 
 /** The aoe4guides JSON files that feed the catalog, in load order. */
@@ -148,6 +155,23 @@ export const SOURCE_FILES = [
 ] as const;
 export type SourceFile = (typeof SOURCE_FILES)[number];
 export type SourcedEntity = { entity: Aoe4GuidesEntity; source: SourceFile };
+
+/** The aoe4guides file listing entity ids intentionally excluded from sync. */
+export const SYNC_IGNORE_FILE = "syncIgnore.json";
+
+/**
+ * Whether an aoe4guides entity should be synced. Upstream hides patch-superseded
+ * items via `deprecated`/`syncSkip` flags and a `syncIgnore.json` id list; honor
+ * all three so our catalog matches what aoe4guides actually ships. Pure.
+ */
+export function isSyncable(
+  entity: Aoe4GuidesEntity,
+  ignoreIds: ReadonlySet<string>,
+): boolean {
+  if (entity.deprecated === true || entity.syncSkip === true) return false;
+  if (entity.id !== undefined && ignoreIds.has(entity.id)) return false;
+  return true;
+}
 
 const TYPE_TO_CATEGORY: Record<string, IconCategory> = {
   unit: "Unit",
@@ -477,6 +501,15 @@ function readJsonArray(path: string): Aoe4GuidesEntity[] {
   return Array.isArray(data) ? (data.filter(Boolean) as Aoe4GuidesEntity[]) : [];
 }
 
+/** Load the aoe4guides `syncIgnore.json` id list (empty set if absent). */
+function loadSyncIgnore(path: string): Set<string> {
+  if (!existsSync(path)) return new Set();
+  const data = JSON.parse(readFileSync(path, "utf8")) as unknown;
+  return new Set(
+    Array.isArray(data) ? data.filter((x): x is string => typeof x === "string") : [],
+  );
+}
+
 /** Guard against the civ tables drifting apart (the bug that let Jin ship
  *  without a CODE_TO_CIV / display-name entry). Fails loudly on mismatch. */
 function assertCivTablesConsistent(): void {
@@ -521,6 +554,29 @@ function copyAll(copies: Copy[]): { skipped: number; copied: number; failed: num
   return tally;
 }
 
+/**
+ * Delete files under public/aoe4/images that the catalog no longer references
+ * (upstream renames / removals / deprecations). Copies are idempotent and never
+ * remove, so without this, stale assets accumulate forever. Keeps images/ in
+ * lockstep with the catalog. Safety: never prunes on an empty keep set — that
+ * signals a failed build, not that every image is orphaned.
+ */
+function pruneOrphanImages(keep: ReadonlySet<string>): number {
+  const imagesRoot = join(PUBLIC_ROOT, "images");
+  if (keep.size === 0 || !existsSync(imagesRoot)) return 0;
+  let pruned = 0;
+  for (const rel of readdirSync(imagesRoot, { recursive: true, encoding: "utf8" })) {
+    const abs = join(imagesRoot, rel);
+    if (!statSync(abs).isFile()) continue;
+    const catalogPath = `images/${rel.split(sep).join("/")}`;
+    if (!keep.has(catalogPath)) {
+      rmSync(abs);
+      pruned++;
+    }
+  }
+  return pruned;
+}
+
 async function main() {
   assertCivTablesConsistent();
 
@@ -532,12 +588,20 @@ async function main() {
   }
 
   console.error(`Loading aoe4guides data from ${AOE4GUIDES_REPO} ...`);
+  const ignoreIds = loadSyncIgnore(join(AG_JSON, SYNC_IGNORE_FILE));
   const items: SourcedEntity[] = [];
+  let excluded = 0;
   for (const source of SOURCE_FILES) {
     const arr = readJsonArray(join(AG_JSON, `${source}.json`));
-    for (const entity of arr) items.push({ entity, source });
+    for (const entity of arr) {
+      if (isSyncable(entity, ignoreIds)) items.push({ entity, source });
+      else excluded++;
+    }
   }
-  console.error(`  loaded ${items.length} entities from ${SOURCE_FILES.length} files`);
+  console.error(
+    `  loaded ${items.length} entities from ${SOURCE_FILES.length} files ` +
+      `(excluded ${excluded} deprecated/skipped/ignored)`,
+  );
 
   const catalog = buildIconCatalog(items);
   const civData = buildCivData(items);
@@ -569,6 +633,16 @@ async function main() {
   const dropped = catalog.length - prunedCatalog.length;
   if (dropped > 0) {
     console.error(`Pruned ${dropped} catalog entries with no local asset (uncovered by aoe4guides).`);
+  }
+
+  // Remove image assets the catalog no longer references (upstream renames /
+  // removals / now-excluded deprecated items).
+  const keepImages = new Set(
+    prunedCatalog.filter((e) => e.path.startsWith("images/")).map((e) => e.path),
+  );
+  const orphans = pruneOrphanImages(keepImages);
+  if (orphans > 0) {
+    console.error(`Pruned ${orphans} orphaned image assets (upstream renames/removals).`);
   }
 
   ensureDir(GENERATED_ROOT);
