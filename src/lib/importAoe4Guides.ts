@@ -54,6 +54,8 @@ const CIV_CODE_MAP: Record<string, string> = {
   MAL: "malians",
   BYZ: "byzantines",
   JAP: "japanese",
+  VIK: "vikings",
+  SCO: "scots",
   AYY: "ayyubids",
   ZXL: "zhu-xi",
   JIN: "jin",

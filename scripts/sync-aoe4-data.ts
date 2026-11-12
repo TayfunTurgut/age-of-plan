@@ -61,8 +61,10 @@ export const CODE_TO_CIV: Record<string, string> = {
   mon: "mongols",
   ott: "ottomans",
   rus: "rus",
+  sco: "scots",
   sen: "sengoku-daimyo",
   tug: "tughluqid",
+  vik: "vikings",
   zxl: "zhu-xi",
 };
 
@@ -87,6 +89,8 @@ export const CIV_META: CivMeta[] = [
   { id: "malians", name: "Malians", code: "mal" },
   { id: "byzantines", name: "Byzantines", code: "byz" },
   { id: "japanese", name: "Japanese", code: "jap" },
+  { id: "vikings", name: "Vikings", code: "vik" },
+  { id: "scots", name: "Scots", code: "sco" },
   { id: "ayyubids", name: "Ayyubids", variantOf: "abbasid", code: "ayy" },
   { id: "zhu-xi", name: "Zhu Xi's Legacy", variantOf: "chinese", code: "zxl" },
   { id: "jeanne-darc", name: "Jeanne d'Arc", variantOf: "french", code: "jda" },
@@ -112,13 +116,15 @@ const baseCiv = (id: string): string => PARENT_OF[id] ?? id;
 export const slugify = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 export const stripAge = (basename: string): string => basename.replace(/-\d+$/, "");
 
-export type IconCategory = "Resource" | "Age" | "Unit" | "Building" | "Technology";
+export type IconCategory = "Resource" | "Age" | "Unit" | "Building" | "Technology" | "Ability";
 
 export type IconEntry = {
   path: string;
   name: string;
   category: IconCategory;
   civs?: string[];
+  /** Civ id -> the name that civ uses, where it differs from `name`. */
+  civNames?: Record<string, string>;
   age?: number;
   unique?: boolean;
 };
@@ -130,7 +136,7 @@ export type Aoe4GuidesEntity = {
   imgSrc?: string;
   civ?: string[];
   class?: string;
-  type?: "unit" | "building" | "technology";
+  type?: "unit" | "building" | "technology" | "ability";
   /** Stable upstream slug (e.g. "scout-1"); matched against syncIgnore.json. */
   id?: string;
   /** Upstream flags for patch-superseded / manually-excluded entities. */
@@ -177,9 +183,10 @@ const TYPE_TO_CATEGORY: Record<string, IconCategory> = {
   unit: "Unit",
   building: "Building",
   technology: "Technology",
+  ability: "Ability",
 };
 
-const CATEGORY_ORDER: IconCategory[] = ["Resource", "Age", "Unit", "Building", "Technology"];
+const CATEGORY_ORDER: IconCategory[] = ["Resource", "Age", "Unit", "Building", "Technology", "Ability"];
 
 /** Coerce an aoe4guides `age` (number or numeric string) to 1-4, else undefined. */
 export function normalizeAge(age: number | string | undefined): number | undefined {
@@ -206,6 +213,21 @@ export function mapCivCodes(codes: string[] | undefined): string[] {
         .filter((v): v is string => Boolean(v)),
     ),
   );
+}
+
+/**
+ * Upstream civ codes with no CODE_TO_CIV entry (uppercased, deduped, sorted).
+ * A non-empty result means a civ shipped upstream that we don't know yet: its
+ * entities would be dropped from that civ and leak into every other civ's list.
+ */
+export function unmappedCivCodes(items: SourcedEntity[]): string[] {
+  const unknown = new Set<string>();
+  for (const { entity } of items) {
+    for (const code of entity.civ ?? []) {
+      if (!CODE_TO_CIV[code.toLowerCase()]) unknown.add(code.toUpperCase());
+    }
+  }
+  return [...unknown].sort();
 }
 
 /**
@@ -237,6 +259,18 @@ export const STATIC_RESOURCES: IconEntry[] = [
   { path: "resources/stone.webp", name: "Stone", category: "Resource" },
   { path: "resources/oliveoil.webp", name: "Olive Oil", category: "Resource", civs: civsForExtraResource("oliveOil") },
   { path: "resources/silver.webp", name: "Silver", category: "Resource", civs: civsForExtraResource("silver") },
+  // Gather sources and map objectives that aoe4guides builds drop inline.
+  { path: "resources/sheep.webp", name: "Sheep", category: "Resource" },
+  { path: "resources/berries.webp", name: "Berries", category: "Resource" },
+  { path: "resources/deer.webp", name: "Deer", category: "Resource" },
+  { path: "resources/boar.webp", name: "Boar", category: "Resource" },
+  { path: "resources/tree.webp", name: "Tree", category: "Resource" },
+  { path: "resources/fish.webp", name: "Fish", category: "Resource" },
+  { path: "resources/cattle.webp", name: "Cattle", category: "Resource" },
+  { path: "resources/wolf.webp", name: "Wolf", category: "Resource" },
+  { path: "resources/relics.webp", name: "Relic", category: "Resource" },
+  { path: "resources/sacred_sites.webp", name: "Sacred Site", category: "Resource" },
+  { path: "resources/bounty.webp", name: "Bounty", category: "Resource" },
 ];
 
 /**
@@ -253,6 +287,17 @@ export const STATIC_ASSET_COPIES: ReadonlyArray<readonly [string, string]> = [
   // aoe4guides has no generic silver glyph; the Macedonian silver-deposit art is
   // the closest match for the Macedonian-only Silver resource.
   ["building_macedonian/silver_deposit.webp", "resources/silver.webp"],
+  ["resource/sheep.webp", "resources/sheep.webp"],
+  ["resource/berrybush.webp", "resources/berries.webp"],
+  ["resource/deer.webp", "resources/deer.webp"],
+  ["resource/boar.webp", "resources/boar.webp"],
+  ["resource/gaiatreeprototypetree.webp", "resources/tree.webp"],
+  ["resource/fish.webp", "resources/fish.webp"],
+  ["resource/cattle.webp", "resources/cattle.webp"],
+  ["resource/wolf.webp", "resources/wolf.webp"],
+  ["resource/relics.webp", "resources/relics.webp"],
+  ["resource/sacred_sites.webp", "resources/sacred_sites.webp"],
+  ["resource/bounty.webp", "resources/bounty.webp"],
   ["age/age_1.webp", "ages/age_1.webp"],
   ["age/age_2.webp", "ages/age_2.webp"],
   ["age/age_3.webp", "ages/age_3.webp"],
@@ -273,9 +318,12 @@ export const STATIC_AGES: IconEntry[] = [
  * icon path (dedup), keeping the lowest age and OR-ing the unique flag,
  * collapsing the civ-restriction when an icon covers every civ, then merging the
  * static resource/age entries and sorting by category then name. Pure.
+ *
+ * Several civs can share one image under different names (Dhow / Galley / Junk).
+ * The entry takes the name most civs use; the others go in `civNames`.
  */
 export function buildIconCatalog(items: SourcedEntity[]): IconEntry[] {
-  type Acc = { entry: IconEntry; civIds: Set<string> };
+  type Acc = { entry: IconEntry; civIds: Set<string>; titles: Map<string, Set<string>> };
   const byPath = new Map<string, Acc>();
 
   for (const { entity, source } of items) {
@@ -288,12 +336,17 @@ export function buildIconCatalog(items: SourcedEntity[]): IconEntry[] {
 
     let acc = byPath.get(path);
     if (!acc) {
-      acc = { entry: { path, name: entity.title, category }, civIds: new Set() };
+      acc = { entry: { path, name: entity.title, category }, civIds: new Set(), titles: new Map() };
       if (age !== undefined) acc.entry.age = age;
       if (unique) acc.entry.unique = true;
       byPath.set(path, acc);
     }
-    for (const id of mapCivCodes(entity.civ)) acc.civIds.add(id);
+    const titleCivs = acc.titles.get(entity.title) ?? new Set<string>();
+    acc.titles.set(entity.title, titleCivs);
+    for (const id of mapCivCodes(entity.civ)) {
+      acc.civIds.add(id);
+      titleCivs.add(id);
+    }
     if (age !== undefined && (acc.entry.age === undefined || age < acc.entry.age)) {
       acc.entry.age = age;
     }
@@ -305,6 +358,19 @@ export function buildIconCatalog(items: SourcedEntity[]): IconEntry[] {
     const civs = Array.from(acc.civIds).sort();
     // Drop the restriction when the icon covers every civ.
     if (civs.length > 0 && civs.length < ALL_CIV_IDS.length) acc.entry.civs = civs;
+    if (acc.titles.size > 1) {
+      // Widest title wins; Map order breaks ties in favour of the first seen.
+      const [widest, widestCivs] = [...acc.titles].reduce((a, b) => (b[1].size > a[1].size ? b : a));
+      acc.entry.name = widest;
+      const civNames: Record<string, string> = {};
+      for (const [title, ids] of acc.titles) {
+        if (title === widest) continue;
+        for (const id of [...ids].sort()) {
+          if (!widestCivs.has(id)) civNames[id] ??= title;
+        }
+      }
+      if (Object.keys(civNames).length > 0) acc.entry.civNames = civNames;
+    }
     gameIcons.push(acc.entry);
   }
 
@@ -390,7 +456,8 @@ export function emitIconsTs(catalog: IconEntry[]): string {
     '  | "Age"',
     '  | "Unit"',
     '  | "Building"',
-    '  | "Technology";',
+    '  | "Technology"',
+    '  | "Ability";',
     "",
     "export type IconEntry = {",
     '  /** Path relative to /aoe4/, e.g. "images/unit_cavalry/scout.webp". */',
@@ -399,6 +466,8 @@ export function emitIconsTs(catalog: IconEntry[]): string {
     "  category: IconCategory;",
     "  /** Civ ids the entry is restricted to. Undefined = available to all civs. */",
     "  civs?: string[];",
+    "  /** Civ id -> the name that civ uses, where it differs from `name`. */",
+    "  civNames?: Record<string, string>;",
     "  /** 1-4 when the item becomes available. */",
     "  age?: number;",
     "  /** True for unique units / unique buildings / unique techs. */",
@@ -411,9 +480,10 @@ export function emitIconsTs(catalog: IconEntry[]): string {
     '  "Unit",',
     '  "Building",',
     '  "Technology",',
+    '  "Ability",',
     "] as const;",
     "",
-    "export const ICON_CATALOG: readonly IconEntry[] = Object.freeze([",
+    "export const ICON_CATALOG: readonly IconEntry[] = Object.freeze<IconEntry[]>([",
   ];
   for (const e of catalog) {
     const parts = [
@@ -422,6 +492,7 @@ export function emitIconsTs(catalog: IconEntry[]): string {
       `category: ${JSON.stringify(e.category)}`,
     ];
     if (e.civs) parts.push(`civs: [${e.civs.map((c) => JSON.stringify(c)).join(", ")}]`);
+    if (e.civNames) parts.push(`civNames: ${JSON.stringify(e.civNames)}`);
     if (e.age !== undefined) parts.push(`age: ${e.age}`);
     if (e.unique) parts.push("unique: true");
     lines.push(`  { ${parts.join(", ")} },`);
@@ -582,7 +653,7 @@ async function main() {
 
   if (!existsSync(AG_JSON)) {
     throw new Error(
-      `aoe4guides data not found at ${AG_JSON}. Clone https://github.com/aoe4guides/aoe4-guides ` +
+      `aoe4guides data not found at ${AG_JSON}. Clone https://github.com/jensbuehl/aoe4-guides ` +
         `and set AOE4GUIDES_REPO (default ../aoe4-guides).`,
     );
   }
@@ -602,6 +673,14 @@ async function main() {
     `  loaded ${items.length} entities from ${SOURCE_FILES.length} files ` +
       `(excluded ${excluded} deprecated/skipped/ignored)`,
   );
+
+  const unmapped = unmappedCivCodes(items);
+  if (unmapped.length) {
+    throw new Error(
+      `aoe4guides uses civ codes with no CODE_TO_CIV entry: ${unmapped.join(", ")}. ` +
+        `Add them to CODE_TO_CIV and CIV_META before syncing.`,
+    );
+  }
 
   const catalog = buildIconCatalog(items);
   const civData = buildCivData(items);

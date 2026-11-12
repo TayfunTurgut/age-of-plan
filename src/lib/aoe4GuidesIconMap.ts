@@ -30,6 +30,19 @@ const AOE4GUIDES_ALIASES: Record<string, string> = {
   "resource/resource-gold.webp": "resources/gold.webp",
   "resource/resource-stone.webp": "resources/stone.webp",
   "resource/oliveoil.webp": "resources/oliveoil.webp",
+  "building-macedonian/silver-deposit.webp": "resources/silver.webp",
+  // Gather sources and map objectives.
+  "resource/sheep.webp": "resources/sheep.webp",
+  "resource/berrybush.webp": "resources/berries.webp",
+  "resource/deer.webp": "resources/deer.webp",
+  "resource/boar.webp": "resources/boar.webp",
+  "resource/gaiatreeprototypetree.webp": "resources/tree.webp",
+  "resource/fish.webp": "resources/fish.webp",
+  "resource/cattle.webp": "resources/cattle.webp",
+  "resource/wolf.webp": "resources/wolf.webp",
+  "resource/relics.webp": "resources/relics.webp",
+  "resource/sacred-sites.webp": "resources/sacred_sites.webp",
+  "resource/bounty.webp": "resources/bounty.webp",
   // Age glyphs.
   "age/age-1.webp": "ages/age_1.webp",
   "age/age-2.webp": "ages/age_2.webp",
@@ -62,8 +75,10 @@ const FLAG_BASENAME_TO_CIV: Record<string, string> = {
   mon: "mongols",
   ott: "ottomans",
   rus: "rus",
+  sco: "scots",
   sen: "sengoku-daimyo",
   tug: "tughluqid",
+  vik: "vikings",
   zxl: "zhu-xi",
 };
 

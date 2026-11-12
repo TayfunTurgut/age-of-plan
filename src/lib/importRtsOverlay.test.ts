@@ -15,6 +15,8 @@ describe("normalizeCivId", () => {
     expect(normalizeCivId("fr")).toBe("french");
     expect(normalizeCivId("Delhi Sultanate")).toBe("delhi");
     expect(normalizeCivId("Jin Dynasty")).toBe("jin");
+    expect(normalizeCivId("Vikings")).toBe("vikings");
+    expect(normalizeCivId("Scots")).toBe("scots");
   });
 
   it("is diacritic- and apostrophe-insensitive", () => {
@@ -36,6 +38,13 @@ describe("civIdToDisplayName", () => {
 
   it("round-trips the Jin Dynasty variant civ", () => {
     expect(normalizeCivId(civIdToDisplayName("jin"))).toBe("jin");
+  });
+
+  it("round-trips the Raiders of the North civs", () => {
+    expect(civIdToDisplayName("vikings")).toBe("Vikings");
+    expect(civIdToDisplayName("scots")).toBe("Scots");
+    expect(normalizeCivId(civIdToDisplayName("vikings"))).toBe("vikings");
+    expect(normalizeCivId(civIdToDisplayName("scots"))).toBe("scots");
   });
 });
 

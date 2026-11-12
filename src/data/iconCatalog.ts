@@ -27,6 +27,7 @@ export const ICON_CATEGORIES: readonly IconCategory[] = [
   "Unit",
   "Building",
   "Technology",
+  "Ability",
 ] as const;
 
 export const ICON_CATALOG: readonly IconEntry[] = Object.freeze([
@@ -34,15 +35,18 @@ export const ICON_CATALOG: readonly IconEntry[] = Object.freeze([
   ...GENERATED_ICON_CATALOG,
 ]);
 
-/** Catalog entries available to a given civ. Aliases carry no civ restriction
- *  and therefore appear for every civ. Results are memoized per civ since the
+/** Catalog entries available to a given civ, named the way that civ knows them
+ *  (several civs share one ship image under different names). Aliases carry no
+ *  civ restriction and therefore appear for every civ. Results are memoized per civ since the
  *  catalog is immutable and this is called on every autocomplete keystroke. */
 const iconsForCivCache = new Map<string, IconEntry[]>();
 
 export function getIconsForCiv(civId: string): IconEntry[] {
   const cached = iconsForCivCache.get(civId);
   if (cached) return cached;
-  const result = ICON_CATALOG.filter((e) => !e.civs || e.civs.includes(civId));
+  const result = ICON_CATALOG.filter((e) => !e.civs || e.civs.includes(civId)).map((e) =>
+    e.civNames?.[civId] ? { ...e, name: e.civNames[civId] } : e,
+  );
   iconsForCivCache.set(civId, result);
   return result;
 }

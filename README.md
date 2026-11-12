@@ -14,7 +14,7 @@ Age of Plan is a fast, local-first build-order editor and overlay runner for AoE
 - **Overlay runner** — A chrome-less, standalone view built for a second monitor or your phone. It auto-advances through steps on a timer, supports manual navigation and collapse/expand, and live-syncs theme and font size with the main window. (On desktop it opens as a chrome-less popup; phones and browsers that block popups get the same view in a regular tab.)
 - **Library** — Browse, search, filter by civilization, and sort all your saved builds.
 - **Import & export** — Import from the aoe4guides.com API, from RTS_Overlay JSON, and from native JSON. Export to native JSON (lossless) or to [RTS_Overlay](https://rts-overlay.github.io)-compatible JSON.
-- **All 24 civilizations** — Every base civilization and variant, with game data and icons synced from aoe4guides.
+- **All 25 civilizations** — Every base civilization and variant, with game data and icons synced from aoe4guides.
 - **Local-first** — Builds live in your browser's `localStorage`. No backend, no telemetry, no account required. Works offline.
 - **Comfortable to read** — Light/dark theme and adjustable font size, persisted and synced across windows.
 
@@ -72,15 +72,17 @@ The `@aoe4guides-smoke` suite is separated because it hits the live aoe4guides.c
 
 ## Syncing AoE4 game data
 
-Civilization data and icons are generated from the [aoe4guides](https://github.com/aoe4guides) data set rather than hand-maintained.
+Civilization data and icons are generated from the [aoe4guides](https://github.com/jensbuehl/aoe4-guides) data set rather than hand-maintained.
 
 ```bash
+git clone --depth 1 https://github.com/jensbuehl/aoe4-guides ../aoe4-guides
 AOE4GUIDES_REPO=../aoe4-guides bun run sync-data
 ```
 
 - `AOE4GUIDES_REPO` points at a local checkout of the aoe4guides repository (defaults to `../aoe4-guides`).
 - The sync regenerates `src/data/generated/*` and copies asset images into `public/aoe4/`.
 - Entities upstream marks as `deprecated`/`syncSkip`, or lists in `syncIgnore.json`, are excluded so the catalog matches what aoe4guides actually ships.
+- A civ code upstream uses that the sync script does not know stops the run, so a new civilization cannot be silently skipped. Add it to `CODE_TO_CIV` and `CIV_META` in the script, and to the civ tables in `src/lib/`.
 - It is idempotent — existing assets are skipped and the generated TypeScript files are always rewritten. Images under `public/aoe4/images/` the catalog no longer references (upstream renames/removals) are pruned so stale assets don't accumulate.
 
 ## Deployment

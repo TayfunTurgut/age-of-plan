@@ -16,6 +16,7 @@ import {
   normalizeAge,
   slugify,
   stripAge,
+  unmappedCivCodes,
 } from "./sync-aoe4-data";
 import { collectImgs, findUnmappedImgs } from "./check-aoe4guides-coverage";
 
@@ -37,7 +38,8 @@ const sourced = (e: Aoe4GuidesEntity, source: SourceFile = "unitMilitary"): Sour
 
 const ALL_CODES = [
   "ABB", "AYY", "BYZ", "CHI", "DEL", "DRA", "ENG", "FRE", "GOH", "HOL", "HRE", "JAP",
-  "JDA", "JIN", "KTE", "MAC", "MAL", "MON", "OTT", "RUS", "SEN", "TUG", "ZXL",
+  "JDA", "JIN", "KTE", "MAC", "MAL", "MON", "OTT", "RUS", "SCO", "SEN", "TUG", "VIK",
+  "ZXL",
 ];
 
 describe("slug helpers", () => {
@@ -77,6 +79,7 @@ describe("mapCivCodes", () => {
   it("maps 3-letter codes to ids, dedups, and drops unknowns", () => {
     expect(mapCivCodes(["ENG", "HOL", "ZZ"])).toEqual(["english", "house-of-lancaster"]);
     expect(mapCivCodes(["eng", "ENG"])).toEqual(["english"]);
+    expect(mapCivCodes(["VIK", "SCO"])).toEqual(["vikings", "scots"]);
   });
 });
 
@@ -91,6 +94,21 @@ describe("deriveUnique", () => {
     expect(deriveUnique(entity({ civ: ["ENG", "HOL"] }), "unitMilitary")).toBe(true);
     expect(deriveUnique(entity({ civ: ["ENG", "HRE"] }), "unitMilitary")).toBe(false);
     expect(deriveUnique(entity({ civ: ["JIN"] }), "unitMilitary")).toBe(true);
+  });
+});
+
+describe("unmappedCivCodes", () => {
+  it("lists civ codes with no CODE_TO_CIV entry, deduped and sorted", () => {
+    const items = [
+      sourced(entity({ civ: ["ENG", "zzz"] })),
+      sourced(entity({ civ: ["ZZZ", "QQQ"] })),
+      sourced(entity({ civ: undefined })),
+    ];
+    expect(unmappedCivCodes(items)).toEqual(["QQQ", "ZZZ"]);
+  });
+
+  it("is empty when every upstream code is mapped", () => {
+    expect(unmappedCivCodes([sourced(entity({ civ: ALL_CODES }))])).toEqual([]);
   });
 });
 
@@ -114,6 +132,45 @@ describe("isSyncable", () => {
 });
 
 describe("buildIconCatalog", () => {
+  it("files abilities under their own category, after technologies", () => {
+    const muster = entity({
+      title: "Muster Cateran",
+      imgSrc: "/assets/pictures/ability_scots/ability-muster-cateran.webp",
+      civ: ["SCO"],
+      type: "ability",
+    });
+    const tech = entity({
+      title: "Wheelbarrow",
+      imgSrc: "/assets/pictures/technology_economy/wheelbarrow.webp",
+      civ: ALL_CODES,
+      type: "technology",
+    });
+
+    const catalog = buildIconCatalog([sourced(muster, "abilityHero"), sourced(tech, "techEco")]);
+    const entry = catalog.find((e) => e.name === "Muster Cateran");
+
+    expect(entry?.category).toBe("Ability");
+    expect(entry?.path).toBe("images/ability_scots/ability-muster-cateran.webp");
+    expect(entry?.civs).toEqual(["scots"]);
+    expect(catalog.at(-1)).toBe(entry);
+    expect(emitIconsTs(catalog)).toContain('| "Ability"');
+  });
+
+  it("names a shared icon after its widest title and keeps per-civ names for the rest", () => {
+    const imgSrc = "/assets/pictures/unit_ship/dhow.webp";
+    const dhow = entity({ title: "Dhow", imgSrc, civ: ["ABB"] });
+    const galley = entity({ title: "Galley", imgSrc, civ: ["ENG", "FRE"] });
+
+    const catalog = buildIconCatalog([sourced(dhow), sourced(galley)]);
+    const ship = catalog.filter((e) => e.path === "images/unit_ship/dhow.webp");
+
+    expect(ship).toHaveLength(1);
+    expect(ship[0].name).toBe("Galley");
+    expect(ship[0].civNames).toEqual({ abbasid: "Dhow" });
+    expect(ship[0].civs).toEqual(["abbasid", "english", "french"]);
+    expect(emitIconsTs(ship)).toContain('civNames: {"abbasid":"Dhow"}');
+  });
+
   it("dedups by icon path, collapses all-civ restrictions, and sorts by category", () => {
     const longbow = entity({
       title: "Longbowman",
@@ -164,13 +221,25 @@ describe("buildCivData", () => {
     expect(english?.tagline).toBe("King • Longbowman • Abbey of Kings");
   });
 
-  it("produces all 23 civs including Jin Dynasty as a Chinese variant", () => {
+  it("produces all 25 civs including Jin Dynasty as a Chinese variant", () => {
     const civs = buildCivData([]);
-    expect(civs).toHaveLength(23);
+    expect(civs).toHaveLength(25);
     const jin = civs.find((c) => c.id === "jin");
     expect(jin?.name).toBe("Jin Dynasty");
     expect(jin?.variantOf).toBe("chinese");
     expect(jin?.flagPath).toBe("flags/jin.webp");
+  });
+
+  it("includes Vikings and Scots as base civs", () => {
+    const civs = buildCivData([]);
+    const vikings = civs.find((c) => c.id === "vikings");
+    const scots = civs.find((c) => c.id === "scots");
+    expect(vikings?.name).toBe("Vikings");
+    expect(vikings?.variantOf).toBeUndefined();
+    expect(vikings?.flagPath).toBe("flags/vikings.webp");
+    expect(scots?.name).toBe("Scots");
+    expect(scots?.variantOf).toBeUndefined();
+    expect(scots?.flagPath).toBe("flags/scots.webp");
   });
 });
 

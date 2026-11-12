@@ -39,10 +39,46 @@ describe("aoe4GuidesSrcToToken", () => {
     );
   });
 
+  it("maps gather-source glyphs onto resource icons", () => {
+    expect(aoe4GuidesSrcToToken("/assets/pictures/resource/sheep.webp")).toBe(
+      "{{resources/sheep.webp}}",
+    );
+    expect(aoe4GuidesSrcToToken("/assets/pictures/resource/sheep.png")).toBe(
+      "{{resources/sheep.webp}}",
+    );
+    expect(
+      aoe4GuidesSrcToToken("https://aoe4guides.com/assets/pictures/resource/gaiatreeprototypetree.webp"),
+    ).toBe("{{resources/tree.webp}}");
+    expect(aoe4GuidesSrcToToken("/assets/pictures/resource/sacred_sites.webp")).toBe(
+      "{{resources/sacred_sites.webp}}",
+    );
+    expect(
+      aoe4GuidesSrcToToken("/assets/pictures/building_macedonian/silver_deposit.webp"),
+    ).toBe("{{resources/silver.webp}}");
+  });
+
+  it("only aliases onto icons the catalog ships", () => {
+    const paths = new Set(ICON_CATALOG.map((e) => e.path));
+    for (const file of [
+      "sheep", "berrybush", "deer", "boar", "gaiatreeprototypetree", "fish", "cattle",
+      "wolf", "relics", "sacred_sites", "bounty",
+    ]) {
+      const token = aoe4GuidesSrcToToken(`/assets/pictures/resource/${file}.webp`);
+      expect(token, file).not.toBeNull();
+      expect(paths.has(token!.slice(2, -2)), file).toBe(true);
+    }
+  });
+
   it("maps civilization flags by 3-letter code", () => {
     expect(
       aoe4GuidesSrcToToken("/assets/pictures/civilization-flag/goh.webp"),
     ).toBe("{{flags/golden-horde.webp}}");
+    expect(
+      aoe4GuidesSrcToToken("/assets/pictures/civilization-flag/vik.webp"),
+    ).toBe("{{flags/vikings.webp}}");
+    expect(
+      aoe4GuidesSrcToToken("/assets/pictures/civilization-flag/sco.webp"),
+    ).toBe("{{flags/scots.webp}}");
   });
 
   it("collapses per-civ villager glyphs onto the generic villager icon", () => {

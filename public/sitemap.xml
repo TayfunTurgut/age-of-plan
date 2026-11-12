@@ -71,6 +71,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ageofplan.com/civ/vikings</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ageofplan.com/civ/scots</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ageofplan.com/civ/ayyubids</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -117,6 +127,11 @@
   </url>
   <url>
     <loc>https://ageofplan.com/civ/tughluqid</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ageofplan.com/civ/jin</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

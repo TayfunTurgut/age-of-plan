@@ -26,6 +26,8 @@ JSON for transfer between devices.
 - [Malians](/civ/malians)
 - [Byzantines](/civ/byzantines)
 - [Japanese](/civ/japanese)
+- [Vikings](/civ/vikings)
+- [Scots](/civ/scots)
 - [Ayyubids](/civ/ayyubids)
 - [Zhu Xi's Legacy](/civ/zhu-xi)
 - [Jeanne d'Arc](/civ/jeanne-darc)
@@ -36,3 +38,4 @@ JSON for transfer between devices.
 - [Macedonian Dynasty](/civ/macedonian)
 - [Sengoku Daimyo](/civ/sengoku-daimyo)
 - [Tughluqid Dynasty](/civ/tughluqid)
+- [Jin Dynasty](/civ/jin)

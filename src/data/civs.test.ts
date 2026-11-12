@@ -1,24 +1,33 @@
 import { describe, expect, it } from "vitest";
 
 import { CIVS, getCiv } from "@/data/civs";
+import { getIconsForCiv } from "@/data/iconCatalog";
 import { getUnitPresets, LOCATION_PRESETS } from "@/data/tagPresets";
 
 const EXPECTED_IDS = [
   "english", "french", "hre", "mongols", "rus", "chinese", "delhi", "abbasid",
   "ottomans", "malians", "byzantines", "japanese", "ayyubids", "zhu-xi",
   "jeanne-darc", "order-of-the-dragon", "knights-templar", "house-of-lancaster",
-  "golden-horde", "macedonian", "sengoku-daimyo", "tughluqid", "jin",
+  "golden-horde", "macedonian", "sengoku-daimyo", "tughluqid", "jin", "vikings",
+  "scots",
 ];
 
 describe("CIVS", () => {
-  it("contains exactly 23 civilizations matching the spec ids", () => {
-    expect(CIVS).toHaveLength(23);
+  it("contains exactly 25 civilizations matching the spec ids", () => {
+    expect(CIVS).toHaveLength(25);
     expect(CIVS.map((c) => c.id).sort()).toEqual([...EXPECTED_IDS].sort());
   });
 
   it("includes Jin Dynasty as a Chinese variant", () => {
     expect(getCiv("jin")?.name).toBe("Jin Dynasty");
     expect(getCiv("jin")?.variantOf).toBe("chinese");
+  });
+
+  it("includes Vikings and Scots as base civs with unit presets", () => {
+    for (const id of ["vikings", "scots"]) {
+      expect(getCiv(id)?.variantOf).toBeUndefined();
+      expect(getUnitPresets(id).length).toBeGreaterThan(2);
+    }
   });
 
   it("gives every civ a name, tagline, and flag path", () => {
@@ -67,5 +76,26 @@ describe("tag presets", () => {
   it("offers location presets", () => {
     expect(LOCATION_PRESETS).toContain("Food (Sheep)");
     expect(LOCATION_PRESETS.length).toBeGreaterThan(5);
+  });
+});
+
+describe("getIconsForCiv", () => {
+  const names = (civId: string) => new Set(getIconsForCiv(civId).map((e) => e.name));
+
+  it("names ships that share one image the way each civ knows them", () => {
+    expect(names("english").has("Galley")).toBe(true);
+    expect(names("english").has("Dhow")).toBe(false);
+    expect(names("abbasid").has("Dhow")).toBe(true);
+    expect(names("chinese").has("Junk")).toBe(true);
+    expect(names("scots").has("Carrack")).toBe(true);
+    expect(names("vikings").has("Warship")).toBe(true);
+    expect(names("vikings").has("Demolition Ship")).toBe(true);
+    expect(names("japanese").has("Handcannon Ashigaru")).toBe(true);
+  });
+
+  it("includes civ abilities", () => {
+    expect(names("scots").has("Muster Cateran")).toBe(true);
+    expect(names("vikings").has("Establish Sacred Grove")).toBe(true);
+    expect(names("english").has("Muster Cateran")).toBe(false);
   });
 });

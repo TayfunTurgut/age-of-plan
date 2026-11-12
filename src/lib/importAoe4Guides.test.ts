@@ -84,6 +84,8 @@ describe("parseAoe4GuidesPayload", () => {
       "order-of-the-dragon",
     );
     expect(parseAoe4GuidesPayload(make("ANY"), id).civilization).toBe("unknown");
+    expect(parseAoe4GuidesPayload(make("VIK"), id).civilization).toBe("vikings");
+    expect(parseAoe4GuidesPayload(make("SCO"), id).civilization).toBe("scots");
   });
 
   it("decodes entities once without over-decoding double-encoded ones", () => {

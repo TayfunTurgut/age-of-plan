@@ -38,6 +38,9 @@ const BUILD_IDS: ReadonlyArray<{ id: string; expectedCiv: string }> = [
   { id: "ss0UMX3M9DRmkcPLRvk5", expectedCiv: "JDA" },
   { id: "1RhBij4kaJESj1anpCIC", expectedCiv: "SEN" },
   { id: "tcpduIMa2FUmXpgzLpHv", expectedCiv: "HOL" },
+  { id: "cVmyoYJZ7MFxVg1MGiu8", expectedCiv: "JIN" },
+  { id: "9UNixlhUDJXE1Dzm6ZJt", expectedCiv: "VIK" },
+  { id: "rGWRAbE6ptSPUMsueN8M", expectedCiv: "SCO" },
 ];
 
 /** Extract every `<img>`'s src + whether it carries a title/alt fallback. Pure. */
