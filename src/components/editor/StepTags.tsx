@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, useState } from "react";
-import { ArrowRight, X } from "lucide-react";
+import { ArrowRight, Plus, X } from "lucide-react";
 
 import {
   Command,
@@ -22,7 +22,7 @@ type Props = {
 };
 
 const PILL_BASE =
-  "inline-flex items-center gap-1.5 rounded-full border border-teal-500/40 bg-teal-500/10 px-2 py-1 text-sm text-teal-700 dark:text-teal-300";
+  "inline-flex items-center gap-1.5 rounded-full border border-tag/40 bg-tag/10 px-2 py-1 text-sm text-tag";
 
 function StepTagsImpl({ step, civId, onUpdate }: Props) {
   const tags = step.tags ?? [];
@@ -62,7 +62,7 @@ function StepTagsImpl({ step, civId, onUpdate }: Props) {
                 autoFocus={autoFocusId === tag.id}
                 onCommit={(v) => update(i, { unit: v })}
               />
-              <ArrowRight className="h-3 w-3 shrink-0 text-teal-500/70" aria-hidden />
+              <ArrowRight className="h-3 w-3 shrink-0 opacity-70" aria-hidden />
               <TagCombobox
                 value={tag.location}
                 presets={LOCATION_PRESETS}
@@ -74,7 +74,7 @@ function StepTagsImpl({ step, civId, onUpdate }: Props) {
                 type="button"
                 onClick={() => remove(i)}
                 aria-label="Delete tag"
-                className="ml-0.5 rounded p-0.5 text-teal-600/70 transition-colors hover:bg-teal-500/20 hover:text-teal-700 dark:text-teal-400/70 dark:hover:text-teal-200"
+                className="focus-ring ml-0.5 rounded p-1 text-tag/80 transition-colors hover:bg-tag/20 hover:text-tag"
               >
                 <X className="h-3 w-3" />
               </button>
@@ -85,9 +85,10 @@ function StepTagsImpl({ step, civId, onUpdate }: Props) {
       <button
         type="button"
         onClick={add}
-        className="focus-ring mt-1.5 rounded text-sm text-teal-600/80 transition-colors hover:text-teal-700 dark:text-teal-400/80 dark:hover:text-teal-300"
+        className="focus-ring mt-1.5 inline-flex items-center gap-1 rounded text-sm text-tag transition-colors hover:underline"
       >
-        + Add tag
+        <Plus className="h-3.5 w-3.5" aria-hidden />
+        Add tag
       </button>
     </div>
   );
@@ -139,8 +140,8 @@ function TagCombobox({
           type="button"
           aria-label={ariaLabel}
           className={cn(
-            "rounded px-1 text-sm outline-none transition-colors hover:bg-teal-500/15 focus-visible:ring-1 focus-visible:ring-teal-500/60",
-            !value && "text-teal-600/60 dark:text-teal-400/60",
+            "rounded px-1 text-sm outline-none transition-colors hover:bg-tag/15 focus-visible:ring-2 focus-visible:ring-ring",
+            !value && "text-tag/80",
           )}
         >
           {value || placeholder}
@@ -165,7 +166,7 @@ function TagCombobox({
                 <button
                   type="button"
                   onClick={() => commit(draft.trim())}
-                  className="w-full rounded px-2 py-1 text-left text-sm hover:bg-accent"
+                  className="w-full rounded px-2 py-1 text-left text-sm hover:bg-accent hover:text-accent-foreground"
                 >
                   Use &quot;{draft.trim()}&quot;
                 </button>

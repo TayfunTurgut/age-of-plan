@@ -163,7 +163,7 @@ export function InlineTimer({
       onClick={enter}
       aria-label={ariaLabel}
       className={cn(
-        "cursor-text rounded-md border border-transparent px-2 py-1 text-left text-sm tabular-nums transition-colors hover:border-border hover:bg-muted/40",
+        "focus-ring cursor-text rounded-md border border-transparent px-2 py-1 text-left text-sm tabular-nums transition-colors hover:border-border hover:bg-muted/40",
         value === undefined && "text-muted-foreground",
         className,
       )}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Upload } from "lucide-react";
+import { ArrowLeft, Upload } from "lucide-react";
 
 import OverlayPreview from "@/components/OverlayPreview";
 import { Seo } from "@/components/Seo";
@@ -43,7 +43,9 @@ export default function BuildOrderPlaceholder() {
             This build order could not be found. It may have been deleted.
           </p>
           <Button asChild className="mt-6">
-            <Link to="/">← Back to civilizations</Link>
+            <Link to="/">
+              <ArrowLeft aria-hidden /> Back to civilizations
+            </Link>
           </Button>
         </Card>
       </section>
@@ -69,9 +71,10 @@ export default function BuildOrderPlaceholder() {
 
       <Link
         to={backHref}
-        className="focus-ring inline-block rounded text-sm text-muted-foreground transition-colors hover:text-primary"
+        className="focus-ring inline-flex items-center gap-1.5 rounded text-sm text-muted-foreground transition-colors hover:text-primary"
       >
-        ← {backLabel}
+        <ArrowLeft className="h-4 w-4" aria-hidden />
+        {backLabel}
       </Link>
 
       <header className="mt-6">
@@ -94,7 +97,7 @@ export default function BuildOrderPlaceholder() {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline">
-              <Upload className="h-4 w-4" /> Export
+              <Upload /> Export
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">

@@ -65,7 +65,7 @@ function IconPickerImpl({
       ) : (
         ICON_CATEGORIES.filter((cat) => groups.has(cat)).map((cat) => (
           <div key={cat}>
-            <div className="sticky top-0 z-[1] bg-popover px-3 py-1 text-xs uppercase tracking-wider text-muted-foreground">
+            <div className="sticky top-0 z-[1] bg-popover px-3 py-1 text-xs font-medium text-muted-foreground">
               {cat}
             </div>
             {groups.get(cat)!.map(({ entry, absoluteIndex }) => (
@@ -81,7 +81,7 @@ function IconPickerImpl({
           </div>
         ))
       )}
-      <div className="sticky bottom-0 border-t border-border bg-popover/90 px-3 py-1.5 text-xs text-muted-foreground backdrop-blur">
+      <div className="sticky bottom-0 border-t border-border bg-popover px-3 py-1.5 text-xs text-muted-foreground">
         Type{" "}
         <span className="rounded border border-border bg-muted/40 px-1 font-mono">
           {"{{"}

@@ -81,7 +81,7 @@ test("add step appends a new step", async ({ page }) => {
   await page.goto("/build/edit-3/edit");
 
   await expect(page.getByRole("spinbutton", { name: "Food" })).toHaveCount(0);
-  await page.getByRole("button", { name: "+ Add step" }).click();
+  await page.getByRole("button", { name: "Add step" }).click();
   await expect(page.getByRole("spinbutton", { name: "Food" })).toHaveCount(1);
 });
 

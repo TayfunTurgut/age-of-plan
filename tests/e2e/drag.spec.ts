@@ -92,7 +92,7 @@ test("typing {{ opens the icon picker and inserts a token", async ({ page }) => 
   await page.goto("/build/drag-2/edit");
 
   // Add a note to the first step.
-  await page.getByRole("button", { name: "+ Add note" }).first().click();
+  await page.getByRole("button", { name: "Add note" }).first().click();
   const note = page.getByRole("textbox", { name: "Note 1" });
   await note.pressSequentially("{{food");
 

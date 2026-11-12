@@ -20,13 +20,14 @@ import {
   sortableKeyboardCoordinates,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
-import { GripVertical, Upload } from "lucide-react";
+import { ArrowLeft, GripVertical, Plus, Upload } from "lucide-react";
 import { toast } from "sonner";
 
 import { InlineText } from "@/components/editor/InlineText";
 import { StepCard } from "@/components/editor/StepCard";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -208,7 +209,7 @@ export default function BuildOrderEditor() {
   if (bo === null) {
     return (
       <section className="page-enter mx-auto max-w-md text-center">
-        <div className="rounded-lg border border-border bg-card p-8">
+        <Card className="p-8">
           <h1 className="font-display text-2xl font-bold text-primary">
             Build order not found
           </h1>
@@ -216,9 +217,11 @@ export default function BuildOrderEditor() {
             This build order could not be found. It may have been deleted.
           </p>
           <Button asChild className="mt-6">
-            <Link to="/">← Back to civilizations</Link>
+            <Link to="/">
+              <ArrowLeft aria-hidden /> Back to civilizations
+            </Link>
           </Button>
-        </div>
+        </Card>
       </section>
     );
   }
@@ -384,21 +387,22 @@ export default function BuildOrderEditor() {
       <div className="flex items-center justify-between gap-3">
         <Link
           to={civ ? `/civ/${civ.id}` : "/"}
-          className="text-sm text-muted-foreground transition-colors hover:text-primary focus-ring"
+          className="focus-ring inline-flex items-center gap-1.5 rounded text-sm text-muted-foreground transition-colors hover:text-primary"
         >
-          ← Back{civ ? ` to ${civ.name}` : ""}
+          <ArrowLeft className="h-4 w-4" aria-hidden />
+          Back{civ ? ` to ${civ.name}` : ""}
         </Link>
         <div className="flex items-center gap-3">
           <span className="text-xs text-muted-foreground" aria-live="polite">
             {saveLabel}
           </span>
           <Button type="button" variant="outline" size="sm" onClick={() => openOverlayFor(bo.id)}>
-            Preview overlay
+            Open overlay
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" aria-label="Export">
-                <Upload className="h-4 w-4" />
+              <Button variant="outline" size="sm">
+                <Upload /> Export
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -453,13 +457,9 @@ export default function BuildOrderEditor() {
         {bo.steps.length === 0 ? (
           <div className="rounded-lg border border-dashed border-border bg-muted/20 p-10 text-center">
             <p className="text-muted-foreground">Add your first step to get started</p>
-            <button
-              type="button"
-              onClick={appendStep}
-              className="focus-ring mt-4 inline-flex items-center rounded-md border border-primary/40 bg-primary/10 px-4 py-2 text-sm text-primary transition-colors hover:bg-primary/20"
-            >
-              + Add step
-            </button>
+            <Button type="button" variant="outline" onClick={appendStep} className="mt-4">
+              <Plus aria-hidden /> Add step
+            </Button>
           </div>
         ) : (
           <DndContext
@@ -525,11 +525,12 @@ export default function BuildOrderEditor() {
             type="button"
             onClick={appendStep}
             className={cn(
-              "focus-ring mt-4 w-full rounded-lg border border-dashed border-border bg-transparent px-4 py-3 text-sm text-muted-foreground transition-colors",
+              "focus-ring mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-border bg-transparent px-4 py-3 text-sm text-muted-foreground transition-colors",
               "hover:border-primary hover:text-primary",
             )}
           >
-            + Add step
+            <Plus className="h-4 w-4" aria-hidden />
+            Add step
           </button>
         )}
       </div>
@@ -543,11 +544,12 @@ function InsertHere({ onClick }: { onClick: () => void }) {
       type="button"
       onClick={onClick}
       aria-label="Insert step here"
-      className="group relative flex h-4 w-full items-center justify-center"
+      className="focus-ring group relative flex h-4 w-full items-center justify-center rounded"
     >
-      <span className="h-px w-full bg-transparent transition-colors group-hover:bg-primary/40" />
-      <span className="absolute -translate-y-px rounded-full border border-primary/40 bg-background px-2 text-xs text-primary opacity-0 transition-opacity group-hover:opacity-100">
-        + Insert step
+      <span className="h-px w-full bg-transparent transition-colors group-hover:bg-primary/40 group-focus-visible:bg-primary/40" />
+      <span className="absolute inline-flex -translate-y-px items-center gap-1 rounded-full border border-primary/40 bg-background px-2 text-xs text-primary opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+        <Plus className="h-3 w-3" aria-hidden />
+        Insert step
       </span>
     </button>
   );

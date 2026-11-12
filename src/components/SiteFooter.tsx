@@ -7,7 +7,7 @@ export function SiteFooter() {
           Age of Plan — a build-order editor &amp; overlay for Age of Empires IV.
           Builds are saved in your browser only.
         </p>
-        <p className="opacity-80">
+        <p>
           Age of Empires IV © Microsoft Corporation. Age of Plan was created under
           Microsoft's{" "}
           <a

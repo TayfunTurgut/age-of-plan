@@ -47,6 +47,12 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        age: {
+          2: "hsl(var(--age-2))",
+          3: "hsl(var(--age-3))",
+        },
+        tag: "hsl(var(--tag))",
+        positive: "hsl(var(--positive))",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -56,7 +62,6 @@ export default {
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
         display: ["Cinzel", "serif"],
-        serif: ["'Cormorant Garamond'", "serif"],
       },
       keyframes: {
         "accordion-down": {

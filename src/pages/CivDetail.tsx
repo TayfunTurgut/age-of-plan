@@ -1,13 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Download } from "lucide-react";
+import { ArrowLeft, Download } from "lucide-react";
 
 import { BuildCard } from "@/components/library/BuildCard";
 import { CivFlag } from "@/components/CivFlag";
 import { ImportModal } from "@/components/ImportModal";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import {
   Select,
   SelectContent,
@@ -65,9 +64,10 @@ export default function CivDetail() {
           </h1>
           <Link
             to="/"
-            className="mt-4 inline-block text-muted-foreground hover:text-primary"
+            className="mt-4 focus-ring inline-flex items-center gap-1.5 rounded text-sm text-muted-foreground transition-colors hover:text-primary"
           >
-            ← All civilizations
+            <ArrowLeft className="h-4 w-4" aria-hidden />
+            All civilizations
           </Link>
         </div>
       </section>
@@ -89,9 +89,10 @@ export default function CivDetail() {
 
       <Link
         to="/"
-        className="inline-block text-sm text-muted-foreground transition-colors hover:text-primary focus-ring"
+        className="focus-ring inline-flex items-center gap-1.5 rounded text-sm text-muted-foreground transition-colors hover:text-primary"
       >
-        ← All civilizations
+        <ArrowLeft className="h-4 w-4" aria-hidden />
+        All civilizations
       </Link>
 
       <header className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -102,7 +103,7 @@ export default function CivDetail() {
               {civ.name}
             </h1>
             {parent && (
-              <p className="text-xs uppercase tracking-wider text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 Variant of {parent.name}
               </p>
             )}
@@ -110,11 +111,11 @@ export default function CivDetail() {
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button asChild size="lg">
+          <Button asChild>
             <Link to={`/build/new?civ=${civ.id}`}>New build order</Link>
           </Button>
-          <Button variant="outline" size="lg" onClick={() => setImportOpen(true)}>
-            <Download className="h-4 w-4" /> Import
+          <Button variant="outline" onClick={() => setImportOpen(true)}>
+            <Download /> Import
           </Button>
         </div>
       </header>
@@ -141,11 +142,11 @@ export default function CivDetail() {
         </div>
 
         {builds.length === 0 ? (
-          <Card className="mt-4 border-dashed bg-muted/30 p-8 text-center">
+          <div className="mt-4 rounded-lg border border-dashed border-border bg-muted/20 p-10 text-center">
             <p className="text-muted-foreground">
               No build orders yet. Create your first one.
             </p>
-          </Card>
+          </div>
         ) : (
           <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {sorted.map((bo) => (

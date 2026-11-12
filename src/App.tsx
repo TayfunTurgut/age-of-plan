@@ -48,10 +48,10 @@ export default function App() {
                 <Route path="/build/new" element={<NewBuildOrder />} />
                 <Route path="/build/:id" element={<BuildOrderPlaceholder />} />
                 <Route path="/build/:id/edit" element={<BuildOrderEditor />} />
+                <Route path="*" element={<NotFound />} />
               </Route>
               {/* Runner stays outside the layout — no nav chrome in the overlay window. */}
               <Route path="/build/:id/run" element={<BuildOrderRunner />} />
-              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </BrowserRouter>

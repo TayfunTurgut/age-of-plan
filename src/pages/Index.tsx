@@ -50,14 +50,14 @@ export default function Index() {
           return (
             <li key={civ.id}>
               <Link to={`/civ/${civ.id}`} className="group block h-full focus-ring rounded-lg">
-                <Card className="flex h-full items-start gap-4 p-4 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-primary/60 group-hover:shadow-[0_0_24px_-6px_hsl(var(--primary)/0.4)]">
+                <Card className="flex h-full items-start gap-4 p-4 transition-colors group-hover:border-primary/60 group-hover:bg-muted/40">
                   <CivFlag civ={civ} size="md" />
                   <div className="min-w-0 flex-1">
-                    <h2 className="truncate font-display text-xl font-bold text-foreground">
+                    <h2 className="font-display text-xl font-bold leading-tight text-foreground">
                       {civ.name}
                     </h2>
                     {parent && (
-                      <p className="truncate text-xs uppercase tracking-wider text-muted-foreground">
+                      <p className="mt-0.5 text-xs text-muted-foreground">
                         Variant of {parent.name}
                       </p>
                     )}
@@ -72,36 +72,25 @@ export default function Index() {
         })}
       </ul>
 
-      <section className="mx-auto mt-16 max-w-2xl border-t border-border pt-8 text-center">
-        <h2 className="font-display text-sm font-bold uppercase tracking-wider text-muted-foreground">
-          Powered by aoe4guides
-        </h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Age of Plan uses{" "}
-          <a
-            href="https://aoe4guides.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary underline underline-offset-2 focus-ring"
-          >
-            aoe4guides.com
-          </a>{" "}
-          as its primary source of truth for all civilization images, names, and
-          game content. Huge thanks to the aoe4guides team for their incredible
-          work keeping the community up to date.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          You can also{" "}
-          <button
-            type="button"
-            onClick={() => setImportOpen(true)}
-            className="text-primary underline underline-offset-2 focus-ring"
-          >
-            import builds from aoe4guides
-          </button>{" "}
-          right here — it's supported by default. They're great.
-        </p>
-      </section>
+      <p className="mx-auto mt-12 max-w-2xl border-t border-border pt-6 text-center text-sm leading-relaxed text-muted-foreground">
+        Civilization data and icons come from{" "}
+        <a
+          href="https://aoe4guides.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-primary underline underline-offset-2 focus-ring"
+        >
+          aoe4guides.com
+        </a>
+        , and builds published there{" "}
+        <button
+          type="button"
+          onClick={() => setImportOpen(true)}
+          className="text-primary underline underline-offset-2 focus-ring"
+        >
+          import directly
+        </button>
+      </p>
 
       <ImportModal open={importOpen} onOpenChange={setImportOpen} />
     </section>

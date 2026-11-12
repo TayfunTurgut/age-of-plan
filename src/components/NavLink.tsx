@@ -16,7 +16,7 @@ export function NavLink({ to, children, end }: NavLinkProps) {
       end={end}
       className={({ isActive }) =>
         cn(
-          "rounded-md px-3 py-2 text-sm font-medium transition-colors focus-ring",
+          "whitespace-nowrap rounded-md px-2 py-2 text-sm font-medium transition-colors focus-ring sm:px-3",
           isActive
             ? "bg-secondary text-secondary-foreground"
             : "text-muted-foreground hover:bg-muted hover:text-foreground",

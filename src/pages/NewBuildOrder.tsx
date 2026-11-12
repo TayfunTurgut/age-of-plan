@@ -56,7 +56,7 @@ export default function NewBuildOrder() {
         path="/build/new"
       />
 
-      <h1 className="font-display text-3xl font-bold text-primary">New build order</h1>
+      <h1 className="font-display text-3xl font-bold text-primary sm:text-4xl">New build order</h1>
       <p className="mt-2 text-muted-foreground">
         Choose a civilization and name your build.
       </p>

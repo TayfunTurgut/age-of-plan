@@ -18,16 +18,9 @@ const AGE_ICON: Record<1 | 2 | 3 | 4, string> = {
 
 const AGE_BORDER: Record<1 | 2 | 3 | 4, string> = {
   1: "border-l-muted-foreground/40",
-  2: "border-l-green-600",
-  3: "border-l-blue-500",
+  2: "border-l-age-2",
+  3: "border-l-age-3",
   4: "border-l-primary",
-};
-
-const AGE_GLOW: Record<1 | 2 | 3 | 4, string> = {
-  1: "shadow-[0_0_12px_-4px_hsl(var(--muted-foreground)/0.4)]",
-  2: "shadow-[0_0_12px_-4px_rgb(22_163_74_/_0.45)]",
-  3: "shadow-[0_0_12px_-4px_rgb(59_130_246_/_0.45)]",
-  4: "shadow-[0_0_12px_-4px_hsl(var(--primary)/0.45)]",
 };
 
 const AGE_LABELS: Record<1 | 2 | 3 | 4, string> = {
@@ -111,7 +104,7 @@ type Props = {
   civ: Civ | undefined;
   targetReached?: boolean;
   className?: string;
-  /** Renders a faint "→" that brightens on ancestor group-hover (click-to-advance hint). */
+  /** Renders a faint arrow that brightens on ancestor group-hover (click-to-advance hint). */
   showAdvanceHint?: boolean;
 };
 
@@ -141,7 +134,6 @@ export default function OverlayStepCard({
       className={cn(
         "relative rounded-md border border-l-4 border-border bg-card p-2",
         AGE_BORDER[step.age],
-        AGE_GLOW[step.age],
         className,
       )}
     >
@@ -194,7 +186,7 @@ export default function OverlayStepCard({
 
       {step.prerequisite && step.prerequisite.trim() && (
         <div className="mt-2 rounded-md bg-muted/40 px-2 py-1.5 text-base leading-tight text-foreground [&_img]:!h-5 [&_img]:!w-5">
-          <span className="mr-1.5 align-text-bottom text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <span className="mr-1.5 text-sm text-muted-foreground">
             Need
           </span>
           {renderNote(step.prerequisite, { withTooltip: true })}
@@ -205,7 +197,7 @@ export default function OverlayStepCard({
         <ul className="mt-2 space-y-1 text-base leading-tight text-foreground [&_img]:!h-5 [&_img]:!w-5">
           {step.notes.map((n) => (
             <li key={n.id} className="flex gap-1.5">
-              <span className="mt-1 inline-block h-1 w-1 shrink-0 rounded-full bg-muted-foreground/60" />
+              <span className="mt-2 inline-block h-1 w-1 shrink-0 rounded-full bg-muted-foreground/60" />
               <span className="min-w-0 flex-1">
                 {renderNote(n.text, { withTooltip: true })}
               </span>
@@ -216,17 +208,17 @@ export default function OverlayStepCard({
 
       {visibleTags.length > 0 && (
         <div className="mt-2">
-          <div className="text-xs uppercase tracking-wide text-muted-foreground">
+          <div className="text-sm text-muted-foreground">
             Positions
           </div>
           <div className="mt-1 flex flex-wrap gap-1">
             {visibleTags.map((t) => (
               <span
                 key={t.id}
-                className="inline-flex items-center gap-1 rounded-full border border-teal-500/40 bg-teal-500/10 px-1.5 py-0 text-sm text-teal-700 dark:text-teal-300"
+                className="inline-flex items-center gap-1 rounded-full border border-tag/40 bg-tag/10 px-1.5 py-0 text-sm text-tag"
               >
                 <span>{t.unit || "—"}</span>
-                <ArrowRight className="h-3 w-3 text-teal-500/70" aria-hidden />
+                <ArrowRight className="h-3 w-3 opacity-70" aria-hidden />
                 <span>{t.location || "—"}</span>
               </span>
             ))}
@@ -235,9 +227,10 @@ export default function OverlayStepCard({
       )}
 
       {showAdvanceHint && (
-        <span className="pointer-events-none absolute bottom-1 right-2 text-xs text-muted-foreground/30 transition-opacity group-hover:text-muted-foreground/70">
-          →
-        </span>
+        <ArrowRight
+          className="pointer-events-none absolute bottom-1 right-2 h-3.5 w-3.5 text-muted-foreground/60 transition-colors group-hover:text-foreground"
+          aria-hidden
+        />
       )}
     </div>
   );

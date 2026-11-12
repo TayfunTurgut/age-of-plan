@@ -26,7 +26,7 @@ type Props = {
 /**
  * Per-step prerequisite editor — a slimmed-down NoteRow without the sortable
  * wrapper or delete button. Clearing the textarea (commit `""`) removes it; the
- * parent collapses back to the "+ Add prerequisite" button.
+ * parent collapses back to the "Add prerequisite" button.
  */
 export function PrerequisiteRow({ value, civId, onCommit, autoFocus = false }: Props) {
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);

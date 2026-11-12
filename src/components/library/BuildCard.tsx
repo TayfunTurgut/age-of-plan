@@ -31,9 +31,8 @@ function BuildCardImpl({ bo, onDelete, hideCiv = false }: Props) {
     <div className="group relative h-full">
       <Card
         className={cn(
-          "relative flex h-full flex-col gap-2 p-4 transition-all duration-200",
-          "group-hover:-translate-y-0.5 group-hover:border-primary/60",
-          "group-hover:shadow-[0_0_24px_-6px_hsl(var(--primary)/0.4)]",
+          "relative flex h-full flex-col gap-2 p-4 transition-colors",
+          "group-hover:border-primary/60 group-hover:bg-muted/40",
         )}
       >
         {/* Full-card link sits below the action row. */}
@@ -46,7 +45,7 @@ function BuildCardImpl({ bo, onDelete, hideCiv = false }: Props) {
         {!hideCiv && civ && (
           <div className="pointer-events-none relative z-[1] flex items-center gap-2">
             <CivFlag civ={civ} size="sm" />
-            <span className="truncate text-xs uppercase tracking-wider text-muted-foreground">
+            <span className="truncate text-xs text-muted-foreground">
               {civ.name}
             </span>
           </div>
@@ -58,7 +57,7 @@ function BuildCardImpl({ bo, onDelete, hideCiv = false }: Props) {
 
         <div className="pointer-events-none relative z-[1] flex flex-wrap items-center gap-2">
           {bo.matchup ? (
-            <Badge variant="secondary" className="text-[10px] uppercase tracking-wide">
+            <Badge variant="secondary" className="font-normal">
               {bo.matchup}
             </Badge>
           ) : null}
@@ -73,36 +72,36 @@ function BuildCardImpl({ bo, onDelete, hideCiv = false }: Props) {
           Edited {formatRelativeTime(bo.updatedAt)}
         </p>
 
-        <div className="action-row absolute right-2 top-2 z-10 flex gap-1 rounded-md bg-background/70 p-1 backdrop-blur">
+        <div className="action-row absolute right-2 top-2 z-10 flex gap-1 rounded-md bg-card p-1">
           <Button
             type="button"
             variant="ghost"
             size="icon"
             aria-label="Edit"
-            className="focus-ring h-7 w-7 text-muted-foreground hover:text-primary"
+            className="focus-ring h-8 w-8 text-muted-foreground hover:text-primary"
             onClick={() => navigate(`/build/${bo.id}/edit`)}
           >
-            <Pencil className="h-3.5 w-3.5" />
+            <Pencil />
           </Button>
           <Button
             type="button"
             variant="ghost"
             size="icon"
             aria-label="Open overlay"
-            className="focus-ring h-7 w-7 text-muted-foreground hover:text-primary"
+            className="focus-ring h-8 w-8 text-muted-foreground hover:text-primary"
             onClick={() => openOverlayFor(bo.id)}
           >
-            <Play className="h-3.5 w-3.5" />
+            <Play />
           </Button>
           <Button
             type="button"
             variant="ghost"
             size="icon"
             aria-label="Delete"
-            className="focus-ring h-7 w-7 text-muted-foreground hover:text-destructive"
+            className="focus-ring h-8 w-8 text-muted-foreground hover:text-destructive"
             onClick={handleDelete}
           >
-            <Trash2 className="h-3.5 w-3.5" />
+            <Trash2 />
           </Button>
         </div>
       </Card>

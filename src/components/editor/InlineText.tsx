@@ -142,7 +142,7 @@ export function InlineText({
       aria-label={ariaLabel}
       style={style}
       className={cn(
-        "cursor-text rounded-md border border-transparent px-2 py-1 text-left text-sm transition-colors hover:border-border hover:bg-muted/40",
+        "focus-ring cursor-text rounded-md border border-transparent px-2 py-1 text-left text-sm transition-colors hover:border-border hover:bg-muted/40",
         !value && "text-muted-foreground",
         displayClassName,
         className,

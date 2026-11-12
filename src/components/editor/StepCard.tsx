@@ -6,7 +6,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { GripVertical, Lock, MoreHorizontal, Unlock, Users } from "lucide-react";
+import { GripVertical, Lock, MoreHorizontal, Plus, Unlock, Users } from "lucide-react";
 
 import { DeltaIndicator } from "@/components/editor/DeltaIndicator";
 import { InlineText } from "@/components/editor/InlineText";
@@ -55,8 +55,8 @@ const AGE_ICON: Record<1 | 2 | 3 | 4, string> = {
 
 const AGE_BORDER: Record<1 | 2 | 3 | 4, string> = {
   1: "border-l-muted-foreground/40",
-  2: "border-l-green-600",
-  3: "border-l-blue-500",
+  2: "border-l-age-2",
+  3: "border-l-age-3",
   4: "border-l-primary",
 };
 
@@ -331,9 +331,10 @@ export function StepCard({
               <button
                 type="button"
                 onClick={() => update({ prerequisite: "" })}
-                className="focus-ring rounded text-sm text-muted-foreground transition-colors hover:text-primary"
+                className="focus-ring inline-flex items-center gap-1 rounded text-sm text-muted-foreground transition-colors hover:text-primary"
               >
-                + Add prerequisite
+                <Plus className="h-3.5 w-3.5" aria-hidden />
+                Add prerequisite
               </button>
             )}
           </div>
@@ -378,9 +379,10 @@ export function StepCard({
           <button
             type="button"
             onClick={addNote}
-            className="focus-ring mt-1.5 rounded text-sm text-muted-foreground transition-colors hover:text-primary"
+            className="focus-ring mt-1.5 inline-flex items-center gap-1 rounded text-sm text-muted-foreground transition-colors hover:text-primary"
           >
-            + Add note
+            <Plus className="h-3.5 w-3.5" aria-hidden />
+            Add note
           </button>
         </div>
 

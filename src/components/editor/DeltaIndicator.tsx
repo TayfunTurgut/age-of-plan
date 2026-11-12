@@ -16,7 +16,7 @@ export function DeltaIndicator({ value, format = "number" }: Props) {
     <span
       className={cn(
         "pl-2 text-xs font-medium tabular-nums leading-none",
-        value > 0 ? "text-green-600 dark:text-green-500" : "text-destructive",
+        value > 0 ? "text-positive" : "text-destructive",
       )}
       aria-label={`Change from previous step: ${text}`}
     >

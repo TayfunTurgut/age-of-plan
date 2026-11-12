@@ -155,7 +155,7 @@ export default function Library() {
           onClick={() => setImportOpen(true)}
           className="ml-auto"
         >
-          <Download className="h-4 w-4" /> Import
+          <Download /> Import
         </Button>
       </div>
 

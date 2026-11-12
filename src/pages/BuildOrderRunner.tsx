@@ -240,14 +240,14 @@ export default function BuildOrderRunner() {
                   setCollapsed((c) => !c);
                 }}
                 className={cn(
-                  "focus-ring flex h-5 w-5 shrink-0 items-center justify-center rounded text-muted-foreground transition-colors hover:text-foreground",
+                  "focus-ring flex h-7 w-7 shrink-0 items-center justify-center rounded [@media(pointer:coarse)]:h-10 [@media(pointer:coarse)]:w-10 text-muted-foreground transition-colors hover:text-foreground",
                   !collapsed && "ml-auto",
                 )}
               >
                 {collapsed ? (
-                  <ChevronDown className="h-3.5 w-3.5" />
+                  <ChevronDown className="h-4 w-4" />
                 ) : (
-                  <ChevronUp className="h-3.5 w-3.5" />
+                  <ChevronUp className="h-4 w-4" />
                 )}
               </button>
             </TooltipTrigger>
@@ -272,9 +272,9 @@ export default function BuildOrderRunner() {
                 aria-label="Previous step"
                 disabled={stepIdx === 0}
                 onClick={prevStep}
-                className="focus-ring flex h-7 w-7 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-muted-foreground"
+                className="focus-ring flex h-8 w-8 items-center justify-center rounded [@media(pointer:coarse)]:h-10 [@media(pointer:coarse)]:w-10 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-muted-foreground"
               >
-                <ChevronLeft className="h-3.5 w-3.5" />
+                <ChevronLeft className="h-4 w-4" />
               </button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={6} collisionPadding={8}>
@@ -300,9 +300,9 @@ export default function BuildOrderRunner() {
                 type="button"
                 aria-label={isRunning ? "Pause" : "Play"}
                 onClick={toggle}
-                className="focus-ring flex h-7 w-7 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
+                className="focus-ring flex h-8 w-8 items-center justify-center rounded [@media(pointer:coarse)]:h-10 [@media(pointer:coarse)]:w-10 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
               >
-                {isRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                {isRunning ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
               </button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={6} collisionPadding={8}>
@@ -318,9 +318,9 @@ export default function BuildOrderRunner() {
                   reset();
                   setStepIdx(0);
                 }}
-                className="focus-ring flex h-7 w-7 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
+                className="focus-ring flex h-8 w-8 items-center justify-center rounded [@media(pointer:coarse)]:h-10 [@media(pointer:coarse)]:w-10 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <RotateCcw className="h-4 w-4" />
               </button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={6} collisionPadding={8}>
@@ -336,14 +336,14 @@ export default function BuildOrderRunner() {
                 }
                 onClick={toggleMode}
                 className={cn(
-                  "focus-ring flex h-7 w-7 items-center justify-center rounded transition-colors hover:bg-muted/50",
+                  "focus-ring flex h-8 w-8 items-center justify-center rounded [@media(pointer:coarse)]:h-10 [@media(pointer:coarse)]:w-10 transition-colors hover:bg-muted/50",
                   isAutoAdvance ? "text-primary" : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 {isAutoAdvance ? (
-                  <Timer className="h-3.5 w-3.5" />
+                  <Timer className="h-4 w-4" />
                 ) : (
-                  <MousePointer className="h-3.5 w-3.5" />
+                  <MousePointer className="h-4 w-4" />
                 )}
               </button>
             </TooltipTrigger>
@@ -359,9 +359,9 @@ export default function BuildOrderRunner() {
                 aria-label="Next step"
                 disabled={stepIdx >= totalSteps - 1}
                 onClick={advanceStep}
-                className="focus-ring flex h-7 w-7 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-muted-foreground"
+                className="focus-ring flex h-8 w-8 items-center justify-center rounded [@media(pointer:coarse)]:h-10 [@media(pointer:coarse)]:w-10 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-muted-foreground"
               >
-                <ChevronRight className="h-3.5 w-3.5" />
+                <ChevronRight className="h-4 w-4" />
               </button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={6} collisionPadding={8}>
