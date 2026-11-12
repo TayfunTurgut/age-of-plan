@@ -114,6 +114,7 @@ export function PrerequisiteRow({ value, civId, onCommit, autoFocus = false }: P
           <IconPicker
             query={autocomplete.query}
             filteredIcons={autocomplete.filteredIcons}
+            totalMatches={autocomplete.totalMatches}
             selectedIndex={autocomplete.selectedIndex}
             position={autocomplete.position}
             onPick={autocomplete.selectByIndex}

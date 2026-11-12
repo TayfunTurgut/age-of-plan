@@ -12,6 +12,8 @@ import { cn } from "@/lib/utils";
 type Props = {
   query: string;
   filteredIcons: IconEntry[];
+  /** Matches before the list was capped. */
+  totalMatches: number;
   selectedIndex: number;
   position: PickerPosition;
   onPick: (index: number) => void;
@@ -26,6 +28,7 @@ type Props = {
 function IconPickerImpl({
   query,
   filteredIcons,
+  totalMatches,
   selectedIndex,
   position,
   onPick,
@@ -82,6 +85,11 @@ function IconPickerImpl({
         ))
       )}
       <div className="sticky bottom-0 border-t border-border bg-popover px-3 py-1.5 text-xs text-muted-foreground">
+        {totalMatches > filteredIcons.length && (
+          <p className="mb-1 tabular-nums">
+            Showing {filteredIcons.length} of {totalMatches}. Keep typing to narrow
+          </p>
+        )}
         Type{" "}
         <span className="rounded border border-border bg-muted/40 px-1 font-mono">
           {"{{"}

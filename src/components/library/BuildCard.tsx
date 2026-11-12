@@ -1,8 +1,9 @@
-import { memo } from "react";
+import { memo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Pencil, Play, Trash2 } from "lucide-react";
 
 import { CivFlag } from "@/components/CivFlag";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -23,9 +24,7 @@ function BuildCardImpl({ bo, onDelete, hideCiv = false }: Props) {
   const navigate = useNavigate();
   const civ = getCiv(bo.civilization);
 
-  const handleDelete = () => {
-    if (window.confirm("Delete this build order?")) onDelete(bo.id);
-  };
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   return (
     <div className="group relative h-full">
@@ -99,12 +98,20 @@ function BuildCardImpl({ bo, onDelete, hideCiv = false }: Props) {
             size="icon"
             aria-label="Delete"
             className="focus-ring h-8 w-8 text-muted-foreground hover:text-destructive"
-            onClick={handleDelete}
+            onClick={() => setConfirmOpen(true)}
           >
             <Trash2 />
           </Button>
         </div>
       </Card>
+      <ConfirmDialog
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        title="Delete this build order?"
+        description={`"${bo.name || "Untitled build"}" will be removed from this browser. This cannot be undone.`}
+        confirmLabel="Delete build"
+        onConfirm={() => onDelete(bo.id)}
+      />
     </div>
   );
 }

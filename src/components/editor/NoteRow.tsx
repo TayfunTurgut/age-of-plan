@@ -150,6 +150,7 @@ export function NoteRow({ note, stepId, civId, index, onCommit, onDelete }: Prop
           <IconPicker
             query={autocomplete.query}
             filteredIcons={autocomplete.filteredIcons}
+            totalMatches={autocomplete.totalMatches}
             selectedIndex={autocomplete.selectedIndex}
             position={autocomplete.position}
             onPick={autocomplete.selectByIndex}

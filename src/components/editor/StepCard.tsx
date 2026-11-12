@@ -8,6 +8,7 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import { GripVertical, Lock, MoreHorizontal, Plus, Unlock, Users } from "lucide-react";
 
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { DeltaIndicator } from "@/components/editor/DeltaIndicator";
 import { InlineText } from "@/components/editor/InlineText";
 import { InlineTimer } from "@/components/editor/InlineTimer";
@@ -156,13 +157,11 @@ export function StepCard({
   };
   const addNote = () => update({ notes: [...step.notes, { id: newId(), text: "" }] });
 
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  // Empty steps go straight away; a step with content asks first.
   const handleDelete = () => {
-    if (stepHasContent(step)) {
-      if (!window.confirm("Delete this step? It has content that will be lost.")) {
-        return;
-      }
-    }
-    onDelete();
+    if (stepHasContent(step)) setConfirmOpen(true);
+    else onDelete();
   };
 
   const extraResources = civ?.extraResources ?? [];
@@ -391,6 +390,14 @@ export function StepCard({
           <StepTags step={step} civId={civ?.id ?? ""} onUpdate={(tags) => update({ tags })} />
         )}
       </div>
+      <ConfirmDialog
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        title={`Delete step ${index + 1}?`}
+        description="Its resources, notes and tags will be lost."
+        confirmLabel="Delete step"
+        onConfirm={onDelete}
+      />
     </Card>
   );
 }

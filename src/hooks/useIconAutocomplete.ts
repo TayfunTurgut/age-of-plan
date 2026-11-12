@@ -30,6 +30,8 @@ export type IconAutocompleteState = {
   isOpen: boolean;
   query: string;
   filteredIcons: IconEntry[];
+  /** Matches before the list was capped; equals `filteredIcons.length` if none hidden. */
+  totalMatches: number;
   selectedIndex: number;
   position: PickerPosition;
   onKeyDown: (e: KeyboardEvent<HTMLTextAreaElement>) => void;
@@ -70,12 +72,33 @@ function findTriggerEnd(text: string, cursor: number): number {
   return end;
 }
 
-function filterIcons(all: IconEntry[], query: string): IconEntry[] {
-  if (!query) return all;
+/** Rows shown per category before anything is typed: a taste of each group. */
+export const EMPTY_QUERY_PER_CATEGORY = 8;
+/** Rows shown for a typed query; a broader match asks for more letters. */
+export const MAX_QUERY_RESULTS = 60;
+
+/**
+ * Icons to list for `query`, plus how many matched in total. The catalog holds
+ * over a thousand icons, so the list is capped rather than rendered whole.
+ */
+export function filterIcons(
+  all: IconEntry[],
+  query: string,
+): { icons: IconEntry[]; total: number } {
+  if (!query) {
+    const shown = new Map<string, number>();
+    const icons = all.filter((e) => {
+      const n = shown.get(e.category) ?? 0;
+      shown.set(e.category, n + 1);
+      return n < EMPTY_QUERY_PER_CATEGORY;
+    });
+    return { icons, total: all.length };
+  }
   const q = query.toLowerCase();
-  return all.filter(
+  const matches = all.filter(
     (e) => e.name.toLowerCase().includes(q) || e.path.toLowerCase().includes(q),
   );
+  return { icons: matches.slice(0, MAX_QUERY_RESULTS), total: matches.length };
 }
 
 const PICKER_PREFERRED_HEIGHT = 320;
@@ -102,7 +125,7 @@ export function useIconAutocomplete({
   const triggerStartRef = useRef(-1);
 
   const allIcons = useMemo(() => getIconsForCiv(civId), [civId]);
-  const filteredIcons = useMemo(
+  const { icons: filteredIcons, total: totalMatches } = useMemo(
     () => filterIcons(allIcons, query),
     [allIcons, query],
   );
@@ -271,6 +294,7 @@ export function useIconAutocomplete({
     isOpen,
     query,
     filteredIcons,
+    totalMatches,
     selectedIndex,
     position,
     onKeyDown,
