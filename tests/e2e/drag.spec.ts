@@ -75,9 +75,15 @@ test("reordering steps via keyboard persists across reload", async ({ page }) =>
 
   // Pick up step 2 with Space, move it up with ArrowUp, drop with Space.
   const handle = page.getByRole("button", { name: "Drag step" }).nth(1);
+  // dnd-kit attaches its key listener a tick after pick-up and measures after
+  // each move, so wait for each stage instead of firing the keys back to back.
+  const announcer = page.locator('[id^="DndLiveRegion"]');
   await handle.focus();
   await page.keyboard.press("Space");
+  await expect(handle).toHaveAttribute("aria-pressed", "true");
+  await expect(announcer).toContainText("moved over droppable area s-b");
   await page.keyboard.press("ArrowUp");
+  await expect(announcer).toContainText("moved over droppable area s-a");
   await page.keyboard.press("Space");
 
   await expect(firstFood).toHaveValue("9");
