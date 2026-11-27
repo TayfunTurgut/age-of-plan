@@ -9,7 +9,7 @@
  *   images:  <AOE4GUIDES_REPO>/public/assets/pictures/<category>/<file>.webp
  *
  * Point AOE4GUIDES_REPO at a clone of the aoe4guides repository (default
- * `../aoe4-guides`). Run via:  bun run sync-data
+ * `../../third-party/aoe4-guides`). Run via:  bun run sync-data
  *
  * Re-runnable: existing non-empty asset files are skipped (copies are
  * idempotent), but the generated `src/data/generated/*.ts` files and the asset
@@ -35,7 +35,7 @@ import { EXTRA_RESOURCES_BY_CIV } from "../src/data/civExtras";
 
 export const PUBLIC_ROOT = "public/aoe4";
 export const GENERATED_ROOT = "src/data/generated";
-const AOE4GUIDES_REPO = process.env.AOE4GUIDES_REPO ?? "../aoe4-guides";
+const AOE4GUIDES_REPO = process.env.AOE4GUIDES_REPO ?? "../../third-party/aoe4-guides";
 const AG_PICTURES = join(AOE4GUIDES_REPO, "public", "assets", "pictures");
 const AG_JSON = join(AOE4GUIDES_REPO, "src", "composables", "builds", "icons", "json");
 

@@ -75,11 +75,11 @@ The `@aoe4guides-smoke` suite is separated because it hits the live aoe4guides.c
 Civilization data and icons are generated from the [aoe4guides](https://github.com/jensbuehl/aoe4-guides) data set rather than hand-maintained.
 
 ```bash
-git clone --depth 1 https://github.com/jensbuehl/aoe4-guides ../aoe4-guides
-AOE4GUIDES_REPO=../aoe4-guides bun run sync-data
+git clone --depth 1 https://github.com/jensbuehl/aoe4-guides ../../third-party/aoe4-guides
+AOE4GUIDES_REPO=../../third-party/aoe4-guides bun run sync-data
 ```
 
-- `AOE4GUIDES_REPO` points at a local checkout of the aoe4guides repository (defaults to `../aoe4-guides`).
+- `AOE4GUIDES_REPO` points at a local checkout of the aoe4guides repository (defaults to `../../third-party/aoe4-guides`).
 - The sync regenerates `src/data/generated/*` and copies asset images into `public/aoe4/`.
 - Entities upstream marks as `deprecated`/`syncSkip`, or lists in `syncIgnore.json`, are excluded so the catalog matches what aoe4guides actually ships.
 - A civ code upstream uses that the sync script does not know stops the run, so a new civilization cannot be silently skipped. Add it to `CODE_TO_CIV` and `CIV_META` in the script, and to the civ tables in `src/lib/`.
