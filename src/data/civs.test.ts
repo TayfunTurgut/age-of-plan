@@ -93,6 +93,18 @@ describe("getIconsForCiv", () => {
     expect(names("japanese").has("Handcannon Ashigaru")).toBe(true);
   });
 
+  it("offers golden age tiers and the vizier point only to the civs that use them", () => {
+    const civsWith = (name: string) =>
+      EXPECTED_IDS.filter((id) => names(id).has(name)).sort();
+    for (const tier of [1, 2, 3]) {
+      expect(civsWith(`Golden Age Tier ${tier}`)).toEqual(["abbasid", "ayyubids"]);
+    }
+    for (const tier of [4, 5]) {
+      expect(civsWith(`Golden Age Tier ${tier}`)).toEqual(["ayyubids"]);
+    }
+    expect(civsWith("Vizier Point")).toEqual(["ottomans"]);
+  });
+
   it("includes civ abilities", () => {
     expect(names("scots").has("Muster Cateran")).toBe(true);
     expect(names("vikings").has("Establish Sacred Grove")).toBe(true);

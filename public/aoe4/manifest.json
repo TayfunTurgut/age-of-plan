@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-12T15:59:59.662Z",
+  "generatedAt": "2026-12-22T05:08:01.680Z",
   "sources": {
     "data": "https://aoe4guides.com — src/composables/builds/icons/json/*.json",
     "images": "https://aoe4guides.com/assets/pictures/<category>/<file>.webp"
@@ -7,7 +7,7 @@
   "counts": {
     "civs": 25,
     "entities": 1063,
-    "icons": 1062,
+    "icons": 1068,
     "uncovered": 0
   }
 }

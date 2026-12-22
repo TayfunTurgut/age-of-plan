@@ -69,6 +69,19 @@ describe("aoe4GuidesSrcToToken", () => {
     }
   });
 
+  it("maps golden age tiers and the vizier point onto shipped icons", () => {
+    const paths = new Set(ICON_CATALOG.map((e) => e.path));
+    for (const file of [
+      "goldenagetier1", "goldenagetier2", "goldenagetier3", "goldenagetier4",
+      "goldenagetier5", "vizier_point",
+    ]) {
+      expect(aoe4GuidesSrcToToken(`/assets/pictures/age/${file}.webp`)).toBe(
+        `{{ages/${file}.webp}}`,
+      );
+      expect(paths.has(`ages/${file}.webp`), file).toBe(true);
+    }
+  });
+
   it("maps civilization flags by 3-letter code", () => {
     expect(
       aoe4GuidesSrcToToken("/assets/pictures/civilization-flag/goh.webp"),

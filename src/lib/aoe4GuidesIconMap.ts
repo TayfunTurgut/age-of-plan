@@ -48,6 +48,13 @@ const AOE4GUIDES_ALIASES: Record<string, string> = {
   "age/age-2.webp": "ages/age_2.webp",
   "age/age-3.webp": "ages/age_3.webp",
   "age/age-4.webp": "ages/age_4.webp",
+  // Golden age (Abbasid, Ayyubids) and vizier point (Ottomans) markers.
+  "age/goldenagetier1.webp": "ages/goldenagetier1.webp",
+  "age/goldenagetier2.webp": "ages/goldenagetier2.webp",
+  "age/goldenagetier3.webp": "ages/goldenagetier3.webp",
+  "age/goldenagetier4.webp": "ages/goldenagetier4.webp",
+  "age/goldenagetier5.webp": "ages/goldenagetier5.webp",
+  "age/vizier-point.webp": "ages/vizier_point.webp",
 };
 
 /**

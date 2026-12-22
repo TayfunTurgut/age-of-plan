@@ -302,6 +302,12 @@ export const STATIC_ASSET_COPIES: ReadonlyArray<readonly [string, string]> = [
   ["age/age_2.webp", "ages/age_2.webp"],
   ["age/age_3.webp", "ages/age_3.webp"],
   ["age/age_4.webp", "ages/age_4.webp"],
+  ["age/goldenagetier1.webp", "ages/goldenagetier1.webp"],
+  ["age/goldenagetier2.webp", "ages/goldenagetier2.webp"],
+  ["age/goldenagetier3.webp", "ages/goldenagetier3.webp"],
+  ["age/goldenagetier4.webp", "ages/goldenagetier4.webp"],
+  ["age/goldenagetier5.webp", "ages/goldenagetier5.webp"],
+  ["age/vizier_point.webp", "ages/vizier_point.webp"],
   ["abilities/repair.webp", "general/build.webp"],
   ["resource/rally.webp", "general/rally.webp"],
 ];
@@ -311,6 +317,13 @@ export const STATIC_AGES: IconEntry[] = [
   { path: "ages/age_2.webp", name: "Feudal Age", category: "Age", age: 2 },
   { path: "ages/age_3.webp", name: "Castle Age", category: "Age", age: 3 },
   { path: "ages/age_4.webp", name: "Imperial Age", category: "Age", age: 4 },
+  // Civ progress markers. No `age`: they are not tied to reaching one.
+  { path: "ages/goldenagetier1.webp", name: "Golden Age Tier 1", category: "Age", civs: ["abbasid", "ayyubids"] },
+  { path: "ages/goldenagetier2.webp", name: "Golden Age Tier 2", category: "Age", civs: ["abbasid", "ayyubids"] },
+  { path: "ages/goldenagetier3.webp", name: "Golden Age Tier 3", category: "Age", civs: ["abbasid", "ayyubids"] },
+  { path: "ages/goldenagetier4.webp", name: "Golden Age Tier 4", category: "Age", civs: ["ayyubids"] },
+  { path: "ages/goldenagetier5.webp", name: "Golden Age Tier 5", category: "Age", civs: ["ayyubids"] },
+  { path: "ages/vizier_point.webp", name: "Vizier Point", category: "Age", civs: ["ottomans"] },
 ];
 
 /**
