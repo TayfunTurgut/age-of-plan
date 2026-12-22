@@ -7,7 +7,6 @@ import { cloudflare } from "@cloudflare/vite-plugin";
 // https://vite.dev/config/
 export default defineConfig({
   server: {
-    host: "::",
     port: 8080,
     hmr: { overlay: false },
   },
